@@ -1,3 +1,4 @@
+//
 const firebaseConfig = {
   apiKey: "AIzaSyCFVsxyJDwZcjJLaDKXS0Kh7OWCaavY3zU",
   authDomain: "massage-4435e.firebaseapp.com",
