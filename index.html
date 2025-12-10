@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>按摩卷核銷系統 - Web App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>💆 按摩卷管理系統</h1>
+        
+        <div class="card balance-card">
+            <span class="label">目前剩餘張數</span>
+            <div id="remaining-count" class="big-number">--</div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showForm('add-form')">📥 取得入庫</button>
+            <button class="tab-btn" onclick="showForm('redeem-form')">📤 核銷使用</button>
+        </div>
+
+        <div id="add-form" class="form-container">
+            <h2>新增按摩卷</h2>
+            <input type="date" id="add-date" required>
+            <input type="number" id="add-qty" placeholder="數量 (張)" min="1" required>
+            <input type="number" id="add-amount" placeholder="合計金額 ($)" min="0">
+            <input type="text" id="add-reason" placeholder="取得原因" required>
+            <button onclick="addVouchers()">確認新增</button>
+        </div>
+
+        <div id="redeem-form" class="form-container hidden">
+            <h2>核銷使用</h2>
+            <input type="date" id="redeem-date" required>
+            <input type="number" id="redeem-qty" placeholder="核銷張數" min="1" required>
+            <input type="text" id="redeem-note" placeholder="備註/服務項目" required>
+            <button onclick="redeemVouchers()">確認核銷</button>
+        </div>
+
+        <p id="message" class="message"></p>
+
+        <h2>📜 交易紀錄</h2>
+        <table id="log-table">
+            <thead><tr><th>日期</th><th>類型</th><th>張數</th><th>備註/原因</th></tr></thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
