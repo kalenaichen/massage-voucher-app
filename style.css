@@ -1,25 +1,36 @@
 body { font-family: Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 0; display: flex; justify-content: center; }
-.container { width: 100%; max-width: 500px; background: white; padding: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-h1 { text-align: center; color: #2c3e50; }
-/* 儀表板卡片 */
-.card { background: #ecf0f1; border-radius: 8px; padding: 20px; text-align: center; margin-bottom: 20px; }
-.label { font-size: 14px; color: #7f8c8d; display: block; margin-bottom: 5px; }
-.big-number { font-size: 48px; font-weight: bold; color: #e74c3c; }
+.container { width: 100%; max-width: 540px; background: white; padding: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+h1 { text-align: center; color: #2c3e50; margin-bottom: 20px; }
 
-/* 表單 */
+/* 雙卡片儀表板 */
+.dashboard-grid { display: flex; gap: 15px; margin-bottom: 20px; }
+.card { flex: 1; border-radius: 8px; padding: 15px; text-align: center; }
+.massage-card { background: #ebf5fb; border: 1px solid #aed6f1; }
+.beauty-card { background: #fdedec; border: 1px solid #f5b7b1; }
+.label { font-size: 14px; color: #566573; font-weight: bold; display: block; margin-bottom: 5px; }
+.big-number { font-size: 40px; font-weight: bold; }
+.massage-card .big-number { color: #2980b9; }
+.beauty-card .big-number { color: #c0392b; }
+
+/* 表單與下拉選單 */
 .form-container { border: 1px solid #ddd; padding: 20px; border-radius: 8px; margin-top: 15px; }
-input:not([type="hidden"]), textarea { width: 100%; padding: 10px; margin: 8px 0; display: inline-block; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-button { background-color: #3498db; color: white; padding: 10px 15px; margin: 8px 0; border: none; border-radius: 4px; cursor: pointer; width: 100%; font-weight: bold; }
+.form-container label { font-size: 13px; color: #555; font-weight: bold; display: block; margin-top: 5px; }
+input:not([type="hidden"]), select { width: 100%; padding: 10px; margin: 6px 0 12px 0; display: inline-block; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 15px; background-color: white; }
+button { background-color: #3498db; color: white; padding: 12px 15px; margin: 8px 0; border: none; border-radius: 4px; cursor: pointer; width: 100%; font-weight: bold; font-size: 15px; }
 button:hover { background-color: #2980b9; }
 
 /* 標籤切換 */
 .tabs { display: flex; margin-bottom: 10px; }
-.tab-btn { flex: 1; background-color: #ddd; color: #333; border: none; padding: 10px; border-radius: 5px 5px 0 0; cursor: pointer; }
+.tab-btn { flex: 1; background-color: #ddd; color: #333; border: none; padding: 10px; border-radius: 5px 5px 0 0; cursor: pointer; margin: 0; }
 .tab-btn.active { background-color: #34495e; color: white; }
 
 .hidden { display: none !important; }
 .message { text-align: center; padding: 10px; border-radius: 4px; font-weight: bold; }
-/* 紀錄表格 */
+
+/* 紀錄表格與券種徽章 */
 #log-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-#log-table th, #log-table td { border: 1px solid #ddd; padding: 8px; text-align: left; font-size: 14px; }
+#log-table th, #log-table td { border: 1px solid #ddd; padding: 8px; text-align: left; font-size: 13px; }
 #log-table th { background-color: #f2f2f2; }
+.badge { padding: 3px 6px; border-radius: 4px; font-size: 12px; font-weight: bold; display: inline-block; }
+.badge-massage { background-color: #d6eaf8; color: #1b4f72; }
+.badge-beauty { background-color: #fadbd8; color: #78281f; }
